@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo } from "react";
+import { useLocation } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 
 export default function Products() {
@@ -7,6 +8,16 @@ export default function Products() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState("default");
+  
+  const location = useLocation();
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const searchQuery = params.get("search");
+    if (searchQuery !== null) {
+      setSearch(searchQuery);
+    }
+  }, [location.search]);
 
   useEffect(() => {
     fetch("https://fakestoreapi.com/products")
